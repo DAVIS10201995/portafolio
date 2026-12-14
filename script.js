@@ -29,8 +29,7 @@ const TEXTOS = {
     "exp.title": "Experiencia y formación",
     "contact.title": "Contacto",
     "contact.lead": "Estoy buscando residencia profesional (enero – junio 2027), en remoto, Guadalajara o San Luis Potosí. Escríbeme.",
-    "contact.copy": "Copiar correo", "contact.copied": "¡Correo copiado!",
-    footer: "Hecho a mano con HTML, CSS y JavaScript."
+    "contact.copy": "Copiar correo", "contact.copied": "¡Correo copiado!"
   },
   en: {
     skip: "Skip to projects",
@@ -53,8 +52,7 @@ const TEXTOS = {
     "exp.title": "Experience & education",
     "contact.title": "Contact",
     "contact.lead": "I'm looking for an internship (January – June 2027), remote, in Guadalajara or San Luis Potosí. Get in touch.",
-    "contact.copy": "Copy email", "contact.copied": "Email copied!",
-    footer: "Hand-made with HTML, CSS and JavaScript."
+    "contact.copy": "Copy email", "contact.copied": "Email copied!"
   }
 };
 
