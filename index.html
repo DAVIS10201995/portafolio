@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carlos David Cerda Díaz · Backend, Cloud & DevOps</title>
+  <meta name="description" content="Portafolio de Carlos David Cerda Díaz: desarrollo backend, bases de datos e infraestructura en la nube (Kubernetes, AWS, PostgreSQL).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#proyectos" data-i18n="skip">Saltar a proyectos</a>
+
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a class="brand" href="#top"><span class="brand__prompt">~/</span>carlos-david</a>
+      <nav class="nav__links" aria-label="Principal">
+        <a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a>
+        <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
+        <a href="#stack" data-i18n="nav.stack">Stack</a>
+        <a href="#experiencia" data-i18n="nav.experience">Experiencia</a>
+        <a href="#contacto" data-i18n="nav.contact">Contacto</a>
+      </nav>
+      <button class="lang" id="lang-toggle" type="button" aria-label="Cambiar idioma / Change language">
+        <span data-lang="es">ES</span><span aria-hidden="true">/</span><span data-lang="en">EN</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero wrap">
+      <div class="hero__text">
+        <p class="eyebrow" data-i18n="hero.eyebrow">Ingeniería en Sistemas Computacionales · Morelia, México</p>
+        <h1>Carlos David<br>Cerda Díaz</h1>
+        <p class="hero__role"><span class="mono">Backend</span> · <span class="mono">Cloud</span> · <span class="mono">DevOps</span></p>
+        <p class="hero__lead" data-i18n="hero.lead">Construyo APIs, diseño bases de datos y llevo aplicaciones hasta producción con Docker, Kubernetes y AWS. Busco residencia profesional a partir de enero de 2027.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#proyectos" data-i18n="hero.cta1">Ver proyectos</a>
+          <a class="btn" href="assets/CV_Carlos_David_Cerda_Diaz.pdf" target="_blank" rel="noopener" data-i18n="hero.cta2" id="cv-link">Descargar CV</a>
+          <a class="btn btn--ghost" href="https://github.com/DAVIS10201995" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="terminal" role="img" aria-label="Terminal mostrando el estado de un clúster de Kubernetes">
+        <div class="terminal__bar"><i></i><i></i><i></i><span>prod · consultorio</span></div>
+        <pre class="terminal__body" id="terminal" aria-hidden="true"></pre>
+      </div>
+    </section>
+
+    <!-- SOBRE MÍ -->
+    <section class="section wrap" id="sobre-mi">
+      <h2 class="section__title"><span class="mono">01.</span> <span data-i18n="about.title">Sobre mí</span></h2>
+      <div class="about">
+        <div class="about__text">
+          <p data-i18n="about.p1">Soy estudiante de 9.º semestre de Ingeniería en Sistemas Computacionales en el Instituto Tecnológico de Morelia, con promedio de 91.27. Me enfoco en el lado del servidor: APIs, modelado de datos e infraestructura.</p>
+          <p data-i18n="about.p2">Mi trabajo casi nunca se ve en una captura de pantalla: vive en el código, en la terminal y en los clústeres. Por eso aquí cada proyecto enlaza a su repositorio y explica qué construí y cómo lo validé.</p>
+          <p data-i18n="about.p3">Antes de la ingeniería concluí la carrera de Música con especialidad en guitarra. De ahí traigo la disciplina de practicar a diario y la paciencia para resolver problemas difíciles paso a paso.</p>
+        </div>
+        <ul class="facts">
+          <li><span class="facts__num">91.27</span><span data-i18n="facts.gpa">promedio general</span></li>
+          <li><span class="facts__num" data-i18n="facts.semnum">9.º</span><span data-i18n="facts.sem">semestre · 90.8 % de créditos</span></li>
+          <li><span class="facts__num">100</span><span data-i18n="facts.k8s">calificación en Kubernetes con pruebas de fallo en vivo</span></li>
+          <li><span class="facts__num">B1</span><span data-i18n="facts.en">nivel de inglés</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section class="section wrap" id="proyectos">
+      <h2 class="section__title"><span class="mono">02.</span> <span data-i18n="projects.title">Proyectos</span></h2>
+      <p class="section__lead" data-i18n="projects.lead">Proyectos de backend, datos e infraestructura. Abre cada uno para ver el detalle técnico.</p>
+      <div class="filters" role="group" aria-label="Filtrar proyectos" id="filters"></div>
+      <div class="projects" id="projects"></div>
+    </section>
+
+    <!-- STACK -->
+    <section class="section wrap" id="stack">
+      <h2 class="section__title"><span class="mono">03.</span> <span data-i18n="stack.title">Stack técnico</span></h2>
+      <div class="stack" id="stack-grid"></div>
+    </section>
+
+    <!-- EXPERIENCIA -->
+    <section class="section wrap" id="experiencia">
+      <h2 class="section__title"><span class="mono">04.</span> <span data-i18n="exp.title">Experiencia y formación</span></h2>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="section wrap contact" id="contacto">
+      <h2 class="section__title"><span class="mono">05.</span> <span data-i18n="contact.title">Contacto</span></h2>
+      <p class="contact__lead" data-i18n="contact.lead">Estoy buscando residencia profesional (enero – junio 2027), en remoto, Guadalajara o San Luis Potosí. Escríbeme.</p>
+      <div class="contact__links">
+        <a class="contact__item" href="mailto:draghs79@gmail.com"><span class="mono">mail</span>draghs79@gmail.com</a>
+        <a class="contact__item" href="https://www.linkedin.com/in/carlos-david-cerda" target="_blank" rel="noopener"><span class="mono">in</span>linkedin.com/in/carlos-david-cerda</a>
+        <a class="contact__item" href="https://github.com/DAVIS10201995" target="_blank" rel="noopener"><span class="mono">gh</span>github.com/DAVIS10201995</a>
+        <button class="contact__item" type="button" id="copy-mail"><span class="mono">cp</span><span data-i18n="contact.copy">Copiar correo</span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <p><span class="mono">$</span> <span data-i18n="footer">Hecho a mano con HTML, CSS y JavaScript.</span> © <span id="year">2026</span> Carlos David Cerda Díaz</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
