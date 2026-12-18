@@ -213,3 +213,126 @@ h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.05; margin: 0 0 16px; let
   html { scroll-behavior: auto; }
   .project, .cursor { transition: none; animation: none; }
 }
+
+/* =========================================================
+   Logos, carrusel, tarjetas y ventana de detalle
+   ========================================================= */
+.logo {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #f4f6fa; border-radius: 14px; flex-shrink: 0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+.logo img { width: 70%; height: 70%; object-fit: contain; display: block; }
+.logo--lg { width: 84px; height: 84px; border-radius: 18px; }
+.logo--md { width: 48px; height: 48px; border-radius: 12px; }
+.logo--sm { width: 26px; height: 26px; border-radius: 7px; box-shadow: none; }
+.logo--empty { background: var(--line); }
+
+/* Carrusel */
+.carousel { position: relative; }
+.carousel__viewport {
+  overflow: hidden; border-radius: 18px;
+  border: 1px solid var(--line); background: var(--card);
+}
+.carousel__track { display: flex; transition: transform 0.55s cubic-bezier(.2,.7,.2,1); }
+.slide {
+  flex: 0 0 100%; min-width: 0;
+  display: grid; grid-template-columns: 1fr 1fr; min-height: 380px;
+}
+.slide__cover {
+  position: relative; overflow: hidden; cursor: pointer;
+  display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 18px;
+  padding: 40px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(90, 176, 240, 0.35), transparent 55%),
+    radial-gradient(circle at 85% 80%, rgba(99, 214, 168, 0.28), transparent 55%),
+    linear-gradient(135deg, #17263a, #0f1722);
+}
+.slide__cover::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.slide__cover .logo { position: relative; z-index: 1; transition: transform 0.3s; }
+.slide__cover:hover .logo { transform: translateY(-4px); }
+.slide__cover .logo:nth-child(even) { margin-top: 28px; }
+.slide__info { padding: 40px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.slide__info h3 { margin: 0; font-size: 28px; line-height: 1.2; letter-spacing: -0.5px; }
+.slide__actions { margin-top: 6px; }
+
+.carousel__controls { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 16px; }
+.carousel__arrow {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--bg-2); color: var(--text);
+  font-size: 18px; cursor: pointer;
+}
+.carousel__arrow:hover { border-color: var(--accent); }
+.carousel__dots { display: flex; gap: 4px; }
+.dot {
+  width: 28px; height: 44px; border: 0; background: transparent; cursor: pointer; position: relative;
+}
+.dot::before {
+  content: ""; position: absolute; left: 4px; right: 4px; top: 20px; height: 4px; border-radius: 2px;
+  background: var(--line); transition: background 0.3s;
+}
+.dot[aria-current="true"]::before { background: var(--accent); }
+
+/* Tarjetas del resto de proyectos */
+.subhead { font-size: 18px; margin: 48px 0 16px; color: var(--text); }
+.projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+  text-align: left; font: inherit; color: var(--text); cursor: pointer;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 22px; transition: border-color 0.2s, transform 0.2s;
+}
+.card:hover { border-color: var(--accent); transform: translateY(-3px); }
+.card__logos { display: flex; gap: 10px; margin-bottom: 6px; }
+.card__title { font-size: 18px; font-weight: 600; line-height: 1.3; }
+.card__more { margin-top: auto; padding-top: 6px; font-family: var(--mono); font-size: 13px; color: var(--accent); }
+
+/* Ventana de detalle */
+.modal {
+  width: min(760px, 100% - 32px); max-height: min(88vh, 900px);
+  padding: 0; border: 1px solid var(--line); border-radius: 18px;
+  background: var(--card); color: var(--text);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+.modal::backdrop { background: rgba(5, 8, 12, 0.75); backdrop-filter: blur(4px); }
+.modal[open] { animation: aparecer 0.25s ease-out; }
+@keyframes aparecer { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
+.modal__body { padding: 36px; display: flex; flex-direction: column; gap: 12px; }
+.modal__body h3 { margin: 0; font-size: 26px; line-height: 1.25; }
+.modal__body h4 { margin: 12px 0 0; font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; }
+.modal__logos { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+.modal__details { margin: 0; padding-left: 18px; color: var(--muted); }
+.modal__details li { margin-bottom: 8px; }
+.modal__close {
+  position: sticky; top: 12px; float: right; margin: 12px 12px 0 0; z-index: 2;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--bg-2); color: var(--text); font-size: 16px; cursor: pointer;
+}
+.modal__close:hover { border-color: var(--accent); }
+body.no-scroll { overflow: hidden; }
+
+/* Stack con logos */
+.stack__items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.stack__items li { display: flex; align-items: center; gap: 10px; font-size: 15px; color: #c9d3e0; }
+
+@media (max-width: 900px) {
+  .slide { grid-template-columns: 1fr; }
+  .slide__cover { min-height: 200px; padding: 28px; gap: 12px; }
+  .slide__cover .logo--lg { width: 60px; height: 60px; border-radius: 14px; }
+  .slide__cover .logo:nth-child(even) { margin-top: 16px; }
+  .slide__info { padding: 28px; }
+  .slide__info h3 { font-size: 22px; }
+  .projects { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .projects { grid-template-columns: 1fr; }
+  .modal__body { padding: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carousel__track, .card, .slide__cover .logo { transition: none; }
+  .modal[open] { animation: none; }
+}

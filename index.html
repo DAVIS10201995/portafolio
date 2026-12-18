@@ -71,8 +71,19 @@
     <!-- PROYECTOS -->
     <section class="section wrap" id="proyectos">
       <h2 class="section__title"><span class="mono">02.</span> <span data-i18n="projects.title">Proyectos</span></h2>
-      <p class="section__lead" data-i18n="projects.lead">Proyectos de backend, datos e infraestructura. Abre cada uno para ver el detalle técnico.</p>
-      <div class="filters" role="group" aria-label="Filtrar proyectos" id="filters"></div>
+      <p class="section__lead" data-i18n="projects.lead">Proyectos de backend, datos e infraestructura. Haz clic en cualquiera para ver cómo lo construí.</p>
+      <div class="carousel" id="carousel" role="region" aria-roledescription="carrusel" aria-label="Proyectos destacados">
+        <div class="carousel__viewport">
+          <div class="carousel__track" id="carousel-track"></div>
+        </div>
+        <div class="carousel__controls">
+          <button class="carousel__arrow" id="car-prev" type="button" aria-label="Proyecto anterior">←</button>
+          <div class="carousel__dots" id="carousel-dots"></div>
+          <button class="carousel__arrow" id="car-next" type="button" aria-label="Siguiente proyecto">→</button>
+        </div>
+      </div>
+
+      <h3 class="subhead" data-i18n="projects.others">Más proyectos</h3>
       <div class="projects" id="projects"></div>
     </section>
 
@@ -104,6 +115,11 @@
   <footer class="footer wrap">
     <p>© <span id="year">2026</span> Carlos David Cerda Díaz</p>
   </footer>
+
+  <dialog class="modal" id="modal" aria-labelledby="modal-title">
+    <button class="modal__close" id="modal-close" type="button" aria-label="Cerrar">✕</button>
+    <div class="modal__body" id="modal-body"></div>
+  </dialog>
 
   <script src="script.js"></script>
 </body>

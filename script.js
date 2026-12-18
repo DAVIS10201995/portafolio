@@ -22,8 +22,8 @@ const TEXTOS = {
     "facts.gpa": "promedio general", "facts.semnum": "9.º", "facts.sem": "semestre · 90.8 % de créditos",
     "facts.k8s": "calificación en Kubernetes con pruebas de fallo en vivo", "facts.en": "nivel de inglés",
     "projects.title": "Proyectos",
-    "projects.lead": "Proyectos de backend, datos e infraestructura. Abre cada uno para ver el detalle técnico.",
-    "projects.details": "Detalle técnico", "projects.repo": "Repositorio ↗", "projects.profile": "Ver en GitHub ↗",
+    "projects.lead": "Proyectos de backend, datos e infraestructura. Haz clic en cualquiera para ver cómo lo construí.",
+    "projects.details": "Detalle técnico", "projects.more": "Ver detalle →", "projects.others": "Más proyectos", "projects.prev": "Proyecto anterior", "projects.next": "Siguiente proyecto", "projects.close": "Cerrar", "projects.slide": "Proyecto", "projects.repo": "Repositorio ↗", "projects.profile": "Ver en GitHub ↗",
     "filter.all": "Todos",
     "stack.title": "Stack técnico",
     "exp.title": "Experiencia y formación",
@@ -45,8 +45,8 @@ const TEXTOS = {
     "facts.gpa": "GPA (out of 100)", "facts.semnum": "9th", "facts.sem": "semester · 90.8% of credits",
     "facts.k8s": "Kubernetes course grade, with live failure tests", "facts.en": "English level",
     "projects.title": "Projects",
-    "projects.lead": "Backend, data and infrastructure projects. Open each one for the technical details.",
-    "projects.details": "Technical details", "projects.repo": "Repository ↗", "projects.profile": "View on GitHub ↗",
+    "projects.lead": "Backend, data and infrastructure projects. Click any of them to see how I built it.",
+    "projects.details": "Technical details", "projects.more": "View details →", "projects.others": "More projects", "projects.prev": "Previous project", "projects.next": "Next project", "projects.close": "Close", "projects.slide": "Project", "projects.repo": "Repository ↗", "projects.profile": "View on GitHub ↗",
     "filter.all": "All",
     "stack.title": "Tech stack",
     "exp.title": "Experience & education",
@@ -62,6 +62,7 @@ const TEXTOS = {
 const PROYECTOS = [
   {
     id: "consultorio",
+    logos: ["kubernetes", "laravel", "react", "postgresql", "mongodb", "traefikproxy", "helm", "prometheus", "grafana"],
     featured: true,
     category: "devops",
     badge: { es: "Calificación: 100", en: "Grade: 100/100" },
@@ -97,6 +98,8 @@ const PROYECTOS = [
   },
   {
     id: "esco",
+    featured: true,
+    logos: ["python", "fastapi", "postgresql", "supabase", "huggingface"],
     category: "datos",
     kind: { es: "Datos · IA aplicada", en: "Data · Applied AI" },
     title: { es: "API de búsqueda semántica de ocupaciones (ESCO)", en: "Semantic search API for occupations (ESCO)" },
@@ -123,6 +126,8 @@ const PROYECTOS = [
   },
   {
     id: "saas-aws",
+    featured: true,
+    logos: ["aws", "docker", "dynamodb", "github"],
     category: "cloud",
     kind: { es: "Nube · Equipo de 2", en: "Cloud · Team of 2" },
     title: { es: "SaaS multi-organización en AWS", en: "Multi-tenant SaaS on AWS" },
@@ -150,6 +155,7 @@ const PROYECTOS = [
   },
   {
     id: "proxmox",
+    logos: ["proxmox", "ceph", "debian"],
     category: "devops",
     kind: { es: "Infraestructura", en: "Infrastructure" },
     title: { es: "Clúster de virtualización con Proxmox", en: "Proxmox virtualization cluster" },
@@ -174,6 +180,7 @@ const PROYECTOS = [
   },
   {
     id: "raspberry-acceso",
+    logos: ["raspberrypi", "python"],
     category: "iot",
     kind: { es: "IoT · Hardware", en: "IoT · Hardware" },
     title: { es: "Filtro de seguridad con Raspberry Pi", en: "Raspberry Pi security gate" },
@@ -196,6 +203,7 @@ const PROYECTOS = [
   },
   {
     id: "asistente-voz",
+    logos: ["raspberrypi", "ollama", "python"],
     category: "iot",
     kind: { es: "IA en el borde", en: "Edge AI" },
     title: { es: "Asistente de voz local con Ollama", en: "Local voice assistant with Ollama" },
@@ -218,13 +226,20 @@ const PROYECTOS = [
   }
 ];
 
-const CATEGORIAS = [
-  { id: "all", label: { es: "Todos", en: "All" } },
-  { id: "devops", label: { es: "DevOps", en: "DevOps" } },
-  { id: "cloud", label: { es: "Nube", en: "Cloud" } },
-  { id: "datos", label: { es: "Datos e IA", en: "Data & AI" } },
-  { id: "iot", label: { es: "IoT", en: "IoT" } }
-];
+/* ---------- Logos ----------
+   Clave = archivo en assets/icons/<clave>.svg, valor = nombre que se muestra.
+   Logos de Devicon (licencia MIT). */
+const ICONOS = {
+  kubernetes: "Kubernetes", laravel: "Laravel", react: "React", postgresql: "PostgreSQL",
+  mongodb: "MongoDB", traefikproxy: "Traefik", helm: "Helm", prometheus: "Prometheus",
+  grafana: "Grafana", python: "Python", fastapi: "FastAPI", supabase: "Supabase",
+  huggingface: "sentence-transformers", aws: "AWS", docker: "Docker", dynamodb: "DynamoDB",
+  github: "GitHub", proxmox: "Proxmox", ceph: "Ceph", debian: "Debian",
+  raspberrypi: "Raspberry Pi", ollama: "Ollama", java: "Java", spring: "Spring Boot",
+  php: "PHP", javascript: "JavaScript", express: "Express.js", git: "Git", gitlab: "GitLab",
+  vscode: "VS Code", nginx: "Nginx"
+};
+const ICONO_DE = Object.fromEntries(Object.entries(ICONOS).map(([k, v]) => [v, k]));
 
 /* ---------- Stack ---------- */
 const STACK = [
@@ -281,10 +296,13 @@ const TERMINAL = [
    Lógica (normalmente no necesitas tocar lo de abajo)
    ========================================================= */
 let lang = "es";
-let filtro = "all";
+let slide = 0;
+let autoplay = null;
+let ultimoFoco = null;
 
 function guardar(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* sin almacenamiento */ } }
 function leer(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+const sinMovimiento = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function el(tag, attrs = {}, children = []) {
   const n = document.createElement(tag);
@@ -299,59 +317,172 @@ function el(tag, attrs = {}, children = []) {
 
 function t(key) { return TEXTOS[lang][key] ?? key; }
 
+function logo(id, size) {
+  return el("span", { class: "logo logo--" + size, title: ICONOS[id] || id }, [
+    el("img", { src: "assets/icons/" + id + ".svg", alt: ICONOS[id] || id, loading: "lazy", width: "64", height: "64" })
+  ]);
+}
+
 function aplicarTextos() {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i18n]").forEach((n) => { n.textContent = t(n.dataset.i18n); });
   document.querySelectorAll(".lang [data-lang]").forEach((s) => s.classList.toggle("is-active", s.dataset.lang === lang));
+  document.getElementById("car-prev").setAttribute("aria-label", t("projects.prev"));
+  document.getElementById("car-next").setAttribute("aria-label", t("projects.next"));
+  document.getElementById("modal-close").setAttribute("aria-label", t("projects.close"));
   const cv = document.getElementById("cv-link");
   if (cv) cv.href = lang === "en" ? "assets/Resume_Carlos_David_Cerda_Diaz.pdf" : "assets/CV_Carlos_David_Cerda_Diaz.pdf";
 }
 
-function pintarFiltros() {
-  const cont = document.getElementById("filters");
-  cont.replaceChildren(...CATEGORIAS.map((c) => {
-    const b = el("button", { class: "chip", type: "button", "aria-pressed": String(filtro === c.id), text: c.label[lang] });
-    b.addEventListener("click", () => { filtro = c.id; pintarFiltros(); pintarProyectos(); });
-    return b;
-  }));
-}
+/* ---------- Carrusel de proyectos destacados ---------- */
+function destacados() { return PROYECTOS.filter((p) => p.featured); }
 
-function pintarProyectos() {
-  const cont = document.getElementById("projects");
-  const lista = PROYECTOS.filter((p) => filtro === "all" || p.category === filtro);
-  cont.replaceChildren(...lista.map((p) => {
-    const head = el("div", { class: "project__head" }, [
+function pintarCarrusel() {
+  const track = document.getElementById("carousel-track");
+  const lista = destacados();
+  track.replaceChildren(...lista.map((p, i) => {
+    const cover = el("div", { class: "slide__cover", "aria-hidden": "true" },
+      p.logos.slice(0, 6).map((id) => logo(id, "lg")));
+    const btn = el("button", { class: "btn btn--primary", type: "button", text: t("projects.more") });
+    btn.addEventListener("click", () => abrirModal(p.id));
+    const info = el("div", { class: "slide__info" }, [
       el("span", { class: "project__kind", text: p.kind[lang] }),
-      p.badge ? el("span", { class: "project__badge", text: p.badge[lang] }) : null
-    ]);
-    const arch = p.arch ? el("div", { class: "arch", "aria-label": "Arquitectura" },
-      p.arch.flatMap((nodo, i) => [
-        i ? el("span", { class: "arch__arrow", "aria-hidden": "true", text: "→" }) : null,
-        el("span", { class: "arch__node", text: nodo })
-      ])) : null;
-    const tags = el("ul", { class: "tags" }, p.tags.map((tg) => el("li", { text: tg })));
-    const det = el("details", {}, [
-      el("summary", { text: t("projects.details") }),
-      el("ul", {}, p.details[lang].map((d) => el("li", { text: d })))
-    ]);
-    const link = p.repo
-      ? el("a", { href: p.repo, target: "_blank", rel: "noopener", text: t("projects.repo") })
-      : el("a", { href: GITHUB, target: "_blank", rel: "noopener", text: t("projects.profile") });
-    return el("article", { class: "project" + (p.featured && filtro === "all" ? " project--featured" : "") }, [
-      head,
       el("h3", { text: p.title[lang] }),
       el("p", { class: "project__summary", text: p.summary[lang] }),
-      arch, tags, det,
-      el("div", { class: "project__links" }, [link])
+      p.badge ? el("span", { class: "project__badge", text: p.badge[lang] }) : null,
+      el("div", { class: "slide__actions" }, [btn])
     ]);
+    const s = el("article", {
+      class: "slide", role: "group", "aria-roledescription": "slide",
+      "aria-label": `${t("projects.slide")} ${i + 1} / ${lista.length}: ${p.title[lang]}`
+    }, [cover, info]);
+    cover.addEventListener("click", () => abrirModal(p.id));
+    return s;
+  }));
+  const dots = document.getElementById("carousel-dots");
+  dots.replaceChildren(...lista.map((p, i) => {
+    const d = el("button", { class: "dot", type: "button", "aria-label": `${t("projects.slide")} ${i + 1}: ${p.title[lang]}` });
+    d.addEventListener("click", () => { irA(i); reiniciarAutoplay(); });
+    return d;
+  }));
+  irA(slide, false);
+}
+
+function irA(i, animar = true) {
+  const total = destacados().length;
+  slide = (i + total) % total;
+  const track = document.getElementById("carousel-track");
+  track.style.transition = animar && !sinMovimiento() ? "" : "none";
+  track.style.transform = `translateX(-${slide * 100}%)`;
+  track.querySelectorAll(".slide").forEach((s, k) => {
+    s.toggleAttribute("inert", k !== slide);
+    s.setAttribute("aria-hidden", String(k !== slide));
+  });
+  document.querySelectorAll("#carousel-dots .dot").forEach((d, k) => d.setAttribute("aria-current", String(k === slide)));
+}
+
+function reiniciarAutoplay() {
+  clearInterval(autoplay);
+  if (sinMovimiento()) return;
+  autoplay = setInterval(() => irA(slide + 1), 7000);
+}
+
+function iniciarCarrusel() {
+  const car = document.getElementById("carousel");
+  document.getElementById("car-prev").addEventListener("click", () => { irA(slide - 1); reiniciarAutoplay(); });
+  document.getElementById("car-next").addEventListener("click", () => { irA(slide + 1); reiniciarAutoplay(); });
+  car.addEventListener("mouseenter", () => clearInterval(autoplay));
+  car.addEventListener("mouseleave", reiniciarAutoplay);
+  car.addEventListener("focusin", () => clearInterval(autoplay));
+  car.addEventListener("focusout", reiniciarAutoplay);
+  car.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") { irA(slide - 1); }
+    if (e.key === "ArrowRight") { irA(slide + 1); }
+  });
+  // Deslizar con el dedo en el celular
+  let x0 = null;
+  car.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; clearInterval(autoplay); }, { passive: true });
+  car.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) irA(slide + (dx < 0 ? 1 : -1));
+    x0 = null; reiniciarAutoplay();
+  });
+  reiniciarAutoplay();
+}
+
+/* ---------- Cuadrícula con el resto de proyectos ---------- */
+function pintarGrid() {
+  const cont = document.getElementById("projects");
+  cont.replaceChildren(...PROYECTOS.filter((p) => !p.featured).map((p) => {
+    const card = el("button", { class: "card", type: "button", "aria-haspopup": "dialog" }, [
+      el("span", { class: "card__logos", "aria-hidden": "true" }, p.logos.map((id) => logo(id, "md"))),
+      el("span", { class: "project__kind", text: p.kind[lang] }),
+      el("span", { class: "card__title", text: p.title[lang] }),
+      el("span", { class: "card__more", text: t("projects.more") })
+    ]);
+    card.addEventListener("click", () => abrirModal(p.id));
+    return card;
   }));
 }
 
+/* ---------- Ventana con el detalle ---------- */
+function abrirModal(id) {
+  const p = PROYECTOS.find((x) => x.id === id);
+  if (!p) return;
+  ultimoFoco = document.activeElement;
+  const arch = p.arch ? el("div", { class: "arch" },
+    p.arch.flatMap((nodo, i) => [
+      i ? el("span", { class: "arch__arrow", "aria-hidden": "true", text: "→" }) : null,
+      el("span", { class: "arch__node", text: nodo })
+    ])) : null;
+  const link = p.repo
+    ? el("a", { class: "btn", href: p.repo, target: "_blank", rel: "noopener", text: t("projects.repo") })
+    : el("a", { class: "btn", href: GITHUB, target: "_blank", rel: "noopener", text: t("projects.profile") });
+  document.getElementById("modal-body").replaceChildren(...[
+    el("div", { class: "modal__logos", "aria-hidden": "true" }, p.logos.map((id) => logo(id, "md"))),
+    el("span", { class: "project__kind", text: p.kind[lang] }),
+    el("h3", { id: "modal-title", text: p.title[lang] }),
+    p.badge ? el("span", { class: "project__badge", text: p.badge[lang] }) : null,
+    el("p", { class: "project__summary", text: p.summary[lang] }),
+    arch,
+    el("ul", { class: "tags" }, p.tags.map((tg) => el("li", { text: tg }))),
+    el("h4", { text: t("projects.details") }),
+    el("ul", { class: "modal__details" }, p.details[lang].map((d) => el("li", { text: d }))),
+    el("div", { class: "project__links" }, [link])
+  ].filter(Boolean));
+  const dlg = document.getElementById("modal");
+  clearInterval(autoplay);
+  if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+  document.body.classList.add("no-scroll");
+  document.getElementById("modal-close").focus();
+}
+
+function cerrarModal() {
+  const dlg = document.getElementById("modal");
+  if (dlg.open) dlg.close();
+}
+
+function iniciarModal() {
+  const dlg = document.getElementById("modal");
+  document.getElementById("modal-close").addEventListener("click", cerrarModal);
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) cerrarModal(); });
+  dlg.addEventListener("close", () => {
+    document.body.classList.remove("no-scroll");
+    reiniciarAutoplay();
+    if (ultimoFoco) ultimoFoco.focus();
+  });
+}
+
+/* ---------- Stack ---------- */
 function pintarStack() {
   document.getElementById("stack-grid").replaceChildren(...STACK.map((g) =>
     el("div", { class: "stack__group" }, [
       el("h3", { text: g.title[lang] }),
-      el("ul", { class: "tags" }, g.items.map((i) => el("li", { text: i })))
+      el("ul", { class: "stack__items" }, g.items.map((i) => {
+        const id = ICONO_DE[i];
+        return el("li", {}, [id ? logo(id, "sm") : el("span", { class: "logo logo--sm logo--empty", "aria-hidden": "true" }), i]);
+      }))
     ])));
 }
 
@@ -365,15 +496,14 @@ function pintarTimeline() {
 }
 
 function pintarTodo() {
-  aplicarTextos(); pintarFiltros(); pintarProyectos(); pintarStack(); pintarTimeline();
+  aplicarTextos(); pintarCarrusel(); pintarGrid(); pintarStack(); pintarTimeline();
 }
 
 /* Terminal animada (se muestra completa si el usuario prefiere menos movimiento) */
 function terminal() {
   const box = document.getElementById("terminal");
   const prompt = '<span class="t-prompt">$</span> ';
-  const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (sinMovimiento) {
+  if (sinMovimiento()) {
     box.innerHTML = TERMINAL.map((l) => (l.type === "cmd" ? prompt + l.text : l.html)).join("\n") + "\n" + prompt;
     return;
   }
@@ -399,6 +529,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const guardado = leer("lang");
   lang = guardado === "en" || guardado === "es" ? guardado : (navigator.language || "es").startsWith("es") ? "es" : "en";
   pintarTodo();
+  iniciarCarrusel();
+  iniciarModal();
   terminal();
 
   document.getElementById("lang-toggle").addEventListener("click", () => {
